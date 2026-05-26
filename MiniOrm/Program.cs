@@ -8,7 +8,7 @@ using var db = new AppDbContext(connStr);
 
 Console.WriteLine("=== MiniOrm Demo ===\n");
 
-// ─── INSERT ───────────────────────────────────────────────────
+// Insert
 Console.WriteLine("--- INSERT ---");
 
 var keyboard = new Product
@@ -31,7 +31,7 @@ var mouse = new Product
 int mouseId = db.Products.Insert(mouse);
 Console.WriteLine($"Inserted Product Id={mouseId}, Discount={mouse.Discount} ✓");
 
-// ─── FIND BY ID ───────────────────────────────────────────────
+// Find by Id
 Console.WriteLine("\n--- FIND BY ID ---");
 var found = db.Products.FindById(keyboardId);
 if (found != null)
@@ -39,13 +39,13 @@ if (found != null)
 else
     Console.WriteLine("Not found.");
 
-// ─── GET ALL ──────────────────────────────────────────────────
+// Get All
 Console.WriteLine("\n--- GET ALL ---");
 var all = db.Products.GetAll();
 foreach (var p in all)
     Console.WriteLine($"  Id={p.Id}, Name={p.Name}, Price={p.Price}, Discount={p.Discount?.ToString() ?? "NULL"}, InStock={p.InStock}");
 
-// ─── UPDATE ───────────────────────────────────────────────────
+// update
 Console.WriteLine("\n--- UPDATE ---");
 found!.Price = 79.99m;
 found.Discount = 5.00m;
@@ -53,13 +53,13 @@ db.Products.Update(found);
 var updated = db.Products.FindById(keyboardId);
 Console.WriteLine($"Updated → Price={updated!.Price}, Discount={updated.Discount} ✓");
 
-// ─── DELETE ───────────────────────────────────────────────────
+// Delete
 Console.WriteLine("\n--- DELETE ---");
 db.Products.Delete(keyboardId);
 var remaining = db.Products.GetAll();
 Console.WriteLine($"Deleted Id={keyboardId} ✓ — {remaining.Count()} product(s) remaining");
 
-// ─── ORDERS ───────────────────────────────────────────────────
+// Orders
 Console.WriteLine("\n--- ORDERS ---");
 var order = new Order
 {
